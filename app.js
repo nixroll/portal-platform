@@ -28,7 +28,7 @@ function renderPage() {
     link.querySelector('img').src = pageIcons[link.dataset.page][selected ? 'selected' : 'normal'];
   }
 
-  document.title = nextPage === 'home' ? 'Алексей Гезов — Портал' : `${pageNames[nextPage]} — Алексей Гезов — Портал`;
+  document.title = nextPage === 'home' ? 'George Heaton — Портал' : `${pageNames[nextPage]} — George Heaton — Портал`;
   activePage = nextPage;
   window.scrollTo({ top: nextPage === 'home' ? homeScroll : 0, behavior: 'instant' });
 }

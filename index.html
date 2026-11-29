@@ -4,24 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#0d0d0d">
-    <meta name="description" content="Алексей Гезов — барбер. Работы, услуги и цены. Минск, пр-т Победителей, 57.">
-    <title>Алексей Гезов — Портал</title>
-    <link rel="icon" href="./assets/imgAvatar.png" type="image/png">
+    <meta name="description" content="George Heaton — работы, услуги и цены. Los Angeles, CA.">
+    <title>George Heaton — Портал</title>
+    <link rel="icon" href="./assets/profile-avatar.jpg" type="image/jpeg">
     <link rel="preload" href="./assets/fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="./assets/fonts/Inter-Medium.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="./assets/fonts/Inter-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="stylesheet" href="./styles.css?v=no-popups-1">
-    <script type="module" src="./app.js?v=no-popups-1"></script>
+    <link rel="preload" href="./assets/fonts/Inter-Bold.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="./styles.css?v=figma-content-2">
+    <script type="module" src="./app.js?v=figma-content-2"></script>
   </head>
   <body>
     <main class="portal" id="home">
       <div class="container">
         <section class="card profile" aria-labelledby="profile-name">
           <div class="profile-content">
-            <div class="avatar"><img src="./assets/imgAvatar.png" alt="Аватар Алексея Гезова" width="96" height="96"></div>
+            <div class="avatar"><img src="./assets/profile-avatar.jpg" alt="Аватар George Heaton" width="96" height="96"></div>
             <div class="profile-text">
-              <h1 id="profile-name">Алексей Гезов</h1>
-              <p>пр-т Победителей, 57</p>
+              <h1 id="profile-name">George Heaton</h1>
+              <p>Los Angeles, CA</p>
             </div>
           </div>
           <div class="profile-actions">
@@ -33,14 +34,20 @@
 
       <div class="container">
         <section class="card works" aria-labelledby="works-title">
-          <button class="section-heading" type="button" aria-label="Открыть все работы">
+          <div class="section-heading">
             <h2 id="works-title">Работы</h2>
-            <img src="./assets/imgChevronRight1.svg" alt="" width="10" height="14">
-          </button>
+          </div>
           <div class="gallery" aria-label="Работы мастера" tabindex="0">
-            <button class="work" type="button" aria-label="Посмотреть работу 1"><img src="./assets/imgImage.png" alt="Мужская стрижка с плавным переходом и оформлением бороды, вид сбоку" width="240" height="240" draggable="false"></button>
-            <button class="work" type="button" aria-label="Посмотреть работу 2"><img src="./assets/imgImage.png" alt="Работа мастера — мужская стрижка и борода" width="240" height="240" draggable="false"></button>
-            <button class="work" type="button" aria-label="Посмотреть работу 3"><img src="./assets/imgImage.png" alt="Работа мастера — короткая стрижка" width="240" height="240" draggable="false"></button>
+            <div class="work"><img src="./assets/work-1.jpg" alt="Улица с деревьями и припаркованными автомобилями" width="240" height="240" draggable="false"></div>
+            <div class="work"><img src="./assets/work-2.jpg" alt="Чёрный автомобиль у дома" width="240" height="240" draggable="false"></div>
+            <div class="work"><img src="./assets/work-3.jpg" alt="Архитектура и озеленение" width="240" height="240" draggable="false"></div>
+            <div class="work"><img src="./assets/work-4.jpg" alt="Работа George Heaton — фото 4" width="240" height="240" draggable="false"></div>
+            <div class="work"><img src="./assets/work-5.jpg" alt="Работа George Heaton — фото 5" width="240" height="240" draggable="false"></div>
+            <div class="work"><img src="./assets/work-6.jpg" alt="Работа George Heaton — фото 6" width="240" height="240" draggable="false"></div>
+            <div class="work"><img src="./assets/work-7.jpg" alt="Работа George Heaton — фото 7" width="240" height="240" draggable="false"></div>
+            <div class="work"><img src="./assets/work-8.jpg" alt="Работа George Heaton — фото 8" width="240" height="240" draggable="false"></div>
+            <div class="work"><img src="./assets/work-9.jpg" alt="Работа George Heaton — фото 9" width="240" height="240" draggable="false"></div>
+            <div class="work"><img src="./assets/work-10.jpg" alt="Работа George Heaton — фото 10" width="240" height="240" draggable="false"></div>
           </div>
         </section>
       </div>
@@ -52,14 +59,11 @@
             <img src="./assets/imgChevronRight1.svg" alt="" width="10" height="14">
           </button>
           <div class="service-list">
-            <button class="service" type="button"><span class="service-info"><img src="./assets/imgImage.png" alt="" width="60" height="60"><span class="service-text"><span class="service-name">Стрижка удлиненная</span><span class="service-duration">90 минут</span></span></span><span class="price">85 BYN</span></button>
-            <button class="service" type="button"><span class="service-info"><img src="./assets/imgImage.png" alt="" width="60" height="60"><span class="service-text"><span class="service-name">Стрижка + Борода</span><span class="service-duration">90 минут</span></span></span><span class="price">85 BYN</span></button>
-            <button class="service" type="button"><span class="service-info"><img src="./assets/imgImage.png" alt="" width="60" height="60"><span class="service-text"><span class="service-name">Стрижка бороды</span><span class="service-duration">60 минут</span></span></span><span class="price">50 BYN</span></button>
-            <button class="service" type="button"><span class="service-info"><img src="./assets/imgImage.png" alt="" width="60" height="60"><span class="service-text"><span class="service-name">Стрижка классическая</span><span class="service-duration">60 минут</span></span></span><span class="price">65 BYN</span></button>
-            <button class="service" type="button"><span class="service-info"><img src="./assets/imgImage.png" alt="" width="60" height="60"><span class="service-text"><span class="service-name">Стрижка до 14 лет</span><span class="service-duration">60 минут</span></span></span><span class="price">50 BYN</span></button>
-            <button class="service" type="button"><span class="service-info"><img src="./assets/imgImage.png" alt="" width="60" height="60"><span class="service-text"><span class="service-name">Камуфляж головы</span><span class="service-duration">30 минут</span></span></span><span class="price">40 BYN</span></button>
+            <button class="service" type="button"><span class="service-info"><img src="./assets/service-cap.jpg" alt="" width="60" height="60"><span class="service-text"><span class="service-name">Вышивка на кепку</span><span class="service-duration">90 минут</span></span></span><span class="price">99.99 BYN</span></button>
+            <button class="service" type="button"><span class="service-info"><img src="./assets/service-cap.jpg" alt="" width="60" height="60"><span class="service-text"><span class="service-name">Вышивка на кепку</span><span class="service-duration">90 минут</span></span></span><span class="price">99.99 BYN</span></button>
+            <button class="service" type="button"><span class="service-info"><img src="./assets/service-cap.jpg" alt="" width="60" height="60"><span class="service-text"><span class="service-name">Вышивка на кепку</span><span class="service-duration">90 минут</span></span></span><span class="price">99.99 BYN</span></button>
           </div>
-          <button class="view-all" type="button">Посмотреть все</button>
+          <button class="view-all" type="button">Смотреть все</button>
         </section>
       </div>
 
