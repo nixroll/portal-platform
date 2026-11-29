@@ -6,6 +6,47 @@ const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURICom
 let returnFocus;
 let photoIndex = 0;
 
+const galleryStrip = document.querySelector('.gallery');
+let galleryDrag;
+let suppressPhotoClick = false;
+
+galleryStrip.addEventListener('pointerdown', event => {
+  if (event.pointerType !== 'mouse' || event.button !== 0) return;
+  suppressPhotoClick = false;
+  galleryDrag = { pointerId: event.pointerId, x: event.clientX, scrollLeft: galleryStrip.scrollLeft, moved: false };
+});
+
+window.addEventListener('pointermove', event => {
+  if (!galleryDrag || event.pointerId !== galleryDrag.pointerId) return;
+  const distance = event.clientX - galleryDrag.x;
+  if (!galleryDrag.moved && Math.abs(distance) < 5) return;
+  if (!galleryDrag.moved) {
+    galleryDrag.moved = true;
+    suppressPhotoClick = true;
+    galleryStrip.classList.add('is-dragging');
+    galleryStrip.setPointerCapture(event.pointerId);
+  }
+  event.preventDefault();
+  galleryStrip.scrollLeft = galleryDrag.scrollLeft - distance;
+});
+
+function finishGalleryDrag(event) {
+  if (!galleryDrag || event.pointerId !== galleryDrag.pointerId) return;
+  galleryDrag = undefined;
+  galleryStrip.classList.remove('is-dragging');
+  if (galleryStrip.hasPointerCapture(event.pointerId)) galleryStrip.releasePointerCapture(event.pointerId);
+}
+
+window.addEventListener('pointerup', finishGalleryDrag);
+window.addEventListener('pointercancel', finishGalleryDrag);
+galleryStrip.addEventListener('lostpointercapture', finishGalleryDrag);
+galleryStrip.addEventListener('click', event => {
+  if (!suppressPhotoClick || event.detail === 0) return;
+  suppressPhotoClick = false;
+  event.preventDefault();
+  event.stopPropagation();
+}, true);
+
 function openDialog(heading, children) {
   if (!dialog.open) returnFocus = document.activeElement;
   title.textContent = heading;
