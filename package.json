@@ -1,0 +1,11 @@
+{
+  "name": "portal-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Адаптивная страница барбера для платформы Портал",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}

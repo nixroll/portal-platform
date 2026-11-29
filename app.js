@@ -1,0 +1,102 @@
+const dialog = document.querySelector('.detail-dialog');
+const title = document.querySelector('#dialog-title');
+const content = document.querySelector('#dialog-content');
+const services = [...document.querySelectorAll('.service')];
+const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Минск, проспект Победителей, 57');
+let returnFocus;
+let photoIndex = 0;
+
+function openDialog(heading, children) {
+  if (!dialog.open) returnFocus = document.activeElement;
+  title.textContent = heading;
+  content.replaceChildren(...children);
+  if (!dialog.open) dialog.showModal();
+}
+
+function paragraph(text) {
+  const p = document.createElement('p');
+  p.className = 'dialog-copy';
+  p.textContent = text;
+  return p;
+}
+
+function contacts() {
+  const link = document.createElement('a');
+  link.className = 'dialog-link';
+  link.href = mapUrl;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = 'Открыть на карте';
+  openDialog('Контакты', [paragraph('Алексей Гезов'), paragraph('Минск, пр-т Победителей, 57'), link]);
+}
+
+function serviceList(booking = false) {
+  const list = document.createElement('div');
+  list.className = 'service-list';
+  for (const service of services) list.append(service.cloneNode(true));
+  openDialog(booking ? 'Выберите услугу' : 'Все услуги', [list]);
+}
+
+function serviceDetail(index) {
+  const service = services[index];
+  if (!service) return;
+  const contact = document.createElement('button');
+  contact.type = 'button';
+  contact.className = 'pill primary';
+  contact.textContent = 'Контакты мастера';
+  contact.addEventListener('click', contacts);
+  openDialog(service.querySelector('.service-name').textContent, [
+    paragraph(`${service.querySelector('.service-duration').textContent} · ${service.querySelector('.price').textContent}`),
+    paragraph('Онлайн-запись пока недоступна.'), contact,
+  ]);
+}
+
+function gallery(index = 0) {
+  photoIndex = (index + 3) % 3;
+  const photo = document.createElement('img');
+  photo.className = 'dialog-photo';
+  photo.src = './assets/imgImage.png';
+  photo.alt = `Работа Алексея Гезова, фото ${photoIndex + 1}`;
+  const controls = document.createElement('div');
+  controls.className = 'photo-controls';
+  const previous = document.createElement('button');
+  previous.type = 'button';
+  previous.textContent = 'Назад';
+  previous.addEventListener('click', () => gallery(photoIndex - 1));
+  const next = document.createElement('button');
+  next.type = 'button';
+  next.textContent = 'Далее';
+  next.addEventListener('click', () => gallery(photoIndex + 1));
+  const counter = document.createElement('span');
+  counter.textContent = `${photoIndex + 1} / 3`;
+  controls.append(previous, counter, next);
+  openDialog('Работы', [photo, controls]);
+}
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-action], [data-service], [data-photo], [data-social]');
+  if (!button) return;
+  if (button.hasAttribute('data-service')) return serviceDetail(Number(button.dataset.service));
+  if (button.hasAttribute('data-photo')) return gallery(Number(button.dataset.photo));
+  if (button.hasAttribute('data-social')) return openDialog(button.dataset.social, [paragraph('Ссылка на профиль мастера появится здесь позже.')]);
+  switch (button.dataset.action) {
+    case 'booking': serviceList(true); break;
+    case 'services': serviceList(); break;
+    case 'contacts': contacts(); break;
+    case 'gallery': gallery(); break;
+    case 'loyalty': openDialog('Лояльность', [paragraph('Программа лояльности скоро появится.')]); break;
+  }
+});
+
+document.querySelector('.close-dialog').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
+  const rect = dialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+});
+dialog.addEventListener('close', () => returnFocus?.focus());
+dialog.addEventListener('keydown', event => {
+  if (!content.querySelector('.dialog-photo')) return;
+  if (event.key === 'ArrowLeft') { event.preventDefault(); gallery(photoIndex - 1); }
+  if (event.key === 'ArrowRight') { event.preventDefault(); gallery(photoIndex + 1); }
+});
