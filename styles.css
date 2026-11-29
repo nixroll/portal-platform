@@ -63,16 +63,5 @@ h1{font-size:24px;font-weight:500;line-height:32px}
 .tab.active{background:rgba(255,255,255,.08)}
 .booking-group{gap:0}
 
-.detail-dialog{position:fixed;width:min(528px,calc(100% - 32px));max-height:calc(100svh - 48px);padding:24px;border:1px solid var(--border);border-radius:24px;background:var(--surface);color:var(--text);font:inherit;overflow:auto}
-.detail-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
-.dialog-heading{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:24px}
-.dialog-heading h2{font-size:20px;font-weight:600;line-height:28px}
-.close-dialog{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:999px;background:var(--secondary);font-size:28px;line-height:1}
-#dialog-content{display:flex;flex-direction:column;gap:20px}
-.dialog-copy{font-size:14px;line-height:22px;color:var(--muted)}
-.dialog-link{font-size:14px;line-height:24px;text-decoration:underline;text-underline-offset:4px}
-.dialog-photo{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
-.photo-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
-.photo-controls button{padding:8px 12px;border-radius:999px;background:var(--secondary)}
 @media(hover:hover){.pill:hover{filter:brightness(1.1)}.service:hover .service-name,.view-all:hover{color:#fff}.social:hover,.tab:hover{background-color:rgba(255,255,255,.08)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
