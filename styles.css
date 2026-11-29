@@ -4,7 +4,8 @@
 
 :root{color-scheme:dark;--background:#0d0d0d;--surface:#171717;--border:#464646;--secondary:#2f2f2f;--text:#fff;--muted:rgba(255,255,255,.7);--container:560px;font-family:Inter,sans-serif;font-synthesis:none;color:var(--text);background:var(--background)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-bottom:100px}
+html{scroll-behavior:smooth;scroll-padding-bottom:100px;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
 body{margin:0;min-width:320px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button{font:inherit;color:inherit;cursor:pointer;padding:0;border:0;background:none}
