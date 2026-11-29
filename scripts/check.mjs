@@ -12,7 +12,7 @@ for (const file of ['index.html', 'styles.css', 'app.js']) {
   const source = readFileSync(resolve(root, file), 'utf8');
   assert(!source.includes('figma.com/api/mcp/asset'), `${file}: temporary asset URL`);
   for (const match of source.matchAll(/(?:src=\"|href=\"|url\(')(\.\/[^\"')]+)/g)) {
-    assert(statSync(resolve(root, match[1])).size > 0, `Missing asset: ${match[1]}`);
+    assert(statSync(resolve(root, match[1].split(/[?#]/)[0])).size > 0, `Missing asset: ${match[1]}`);
   }
 }
 for (const file of readdirSync(resolve(root, 'assets'))) {
