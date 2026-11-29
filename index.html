@@ -10,8 +10,8 @@
     <link rel="preload" href="./assets/fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="./assets/fonts/Inter-Medium.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="./assets/fonts/Inter-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="stylesheet" href="./styles.css?v=gallery-2">
-    <script type="module" src="./app.js?v=gallery-2"></script>
+    <link rel="stylesheet" href="./styles.css?v=empty-tabs-1">
+    <script type="module" src="./app.js?v=empty-tabs-1"></script>
   </head>
   <body>
     <main class="portal" id="home">
@@ -72,15 +72,19 @@
       </footer>
     </main>
 
+    <main class="empty-page" id="empty-page" aria-label="Каталог" hidden>
+      <div class="container"><p>Страница пуста</p></div>
+    </main>
+
     <nav class="bottom-navigation" aria-label="Главная навигация">
       <div class="navigation-container">
         <div class="navigation-group">
-          <a class="tab active" href="#home" aria-label="Главная" aria-current="page"><img src="./assets/imgSafariFill2.svg" alt=""></a>
-          <button class="tab" type="button" data-action="loyalty" aria-label="Лояльность"><img src="./assets/imgTag2.svg" alt=""></button>
-          <button class="tab" type="button" data-action="contacts" aria-label="Адрес и контакты"><img src="./assets/imgMap2.svg" alt=""></button>
+          <a class="tab active" href="#home" data-page="home" aria-label="Главная" aria-current="page"><img src="./assets/imgSafariFill2.svg" alt=""></a>
+          <a class="tab" href="#catalog" data-page="catalog" aria-label="Каталог"><img src="./assets/imgTag2.svg" alt=""></a>
+          <a class="tab" href="#map" data-page="map" aria-label="Карта"><img src="./assets/imgMap2.svg" alt=""></a>
         </div>
         <div class="navigation-group booking-group">
-          <button class="tab" type="button" data-action="booking" aria-label="Записаться к мастеру"><img src="./assets/imgCalendarDay1.svg" alt=""></button>
+          <a class="tab" href="#booking" data-page="booking" aria-label="Запись"><img src="./assets/imgCalendarDay1.svg" alt=""></a>
         </div>
       </div>
     </nav>

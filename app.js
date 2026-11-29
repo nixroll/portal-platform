@@ -6,6 +6,44 @@ const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURICom
 let returnFocus;
 let photoIndex = 0;
 
+const homePage = document.querySelector('#home');
+const emptyPage = document.querySelector('#empty-page');
+const pageLinks = [...document.querySelectorAll('[data-page]')];
+const pageNames = { home: 'Главная', catalog: 'Каталог', map: 'Карта', booking: 'Запись' };
+const pageIcons = {
+  home: { normal: './assets/nav-home.svg', selected: './assets/imgSafariFill2.svg' },
+  catalog: { normal: './assets/imgTag2.svg', selected: './assets/nav-catalog-selected.svg' },
+  map: { normal: './assets/imgMap2.svg', selected: './assets/nav-map-selected.svg' },
+  booking: { normal: './assets/imgCalendarDay1.svg', selected: './assets/nav-booking-selected.svg' },
+};
+let activePage;
+let homeScroll = 0;
+
+function renderPage() {
+  const hash = location.hash.slice(1);
+  const nextPage = Object.hasOwn(pageNames, hash) ? hash : 'home';
+  if (nextPage === activePage) return;
+  if (activePage === 'home') homeScroll = window.scrollY;
+  if (dialog.open) dialog.close();
+
+  homePage.hidden = nextPage !== 'home';
+  emptyPage.hidden = nextPage === 'home';
+  emptyPage.setAttribute('aria-label', pageNames[nextPage]);
+  for (const link of pageLinks) {
+    const selected = link.dataset.page === nextPage;
+    link.classList.toggle('active', selected);
+    if (selected) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+    link.querySelector('img').src = pageIcons[link.dataset.page][selected ? 'selected' : 'normal'];
+  }
+
+  document.title = nextPage === 'home' ? 'Алексей Гезов — Портал' : `${pageNames[nextPage]} — Алексей Гезов — Портал`;
+  activePage = nextPage;
+  window.scrollTo({ top: nextPage === 'home' ? homeScroll : 0, behavior: 'instant' });
+}
+
+window.addEventListener('hashchange', renderPage);
+
 const galleryStrip = document.querySelector('.gallery');
 let galleryDrag;
 let suppressPhotoClick = false;
@@ -71,11 +109,11 @@ function contacts() {
   openDialog('Контакты', [paragraph('Алексей Гезов'), paragraph('Минск, пр-т Победителей, 57'), link]);
 }
 
-function serviceList(booking = false) {
+function serviceList() {
   const list = document.createElement('div');
   list.className = 'service-list';
   for (const service of services) list.append(service.cloneNode(true));
-  openDialog(booking ? 'Выберите услугу' : 'Все услуги', [list]);
+  openDialog('Все услуги', [list]);
 }
 
 function serviceDetail(index) {
@@ -121,11 +159,10 @@ document.addEventListener('click', event => {
   if (button.hasAttribute('data-photo')) return gallery(Number(button.dataset.photo));
   if (button.hasAttribute('data-social')) return openDialog(button.dataset.social, [paragraph('Ссылка на профиль мастера появится здесь позже.')]);
   switch (button.dataset.action) {
-    case 'booking': serviceList(true); break;
+    case 'booking': location.hash = 'booking'; break;
     case 'services': serviceList(); break;
     case 'contacts': contacts(); break;
     case 'gallery': gallery(); break;
-    case 'loyalty': openDialog('Лояльность', [paragraph('Программа лояльности скоро появится.')]); break;
   }
 });
 
@@ -141,3 +178,5 @@ dialog.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') { event.preventDefault(); gallery(photoIndex - 1); }
   if (event.key === 'ArrowRight') { event.preventDefault(); gallery(photoIndex + 1); }
 });
+
+renderPage();

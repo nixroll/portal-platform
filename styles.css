@@ -4,6 +4,7 @@
 
 :root{color-scheme:dark;--background:#0d0d0d;--surface:#171717;--border:#464646;--secondary:#2f2f2f;--text:#fff;--muted:rgba(255,255,255,.7);--container:560px;font-family:Inter,sans-serif;font-synthesis:none;color:var(--text);background:var(--background)}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-bottom:100px;scrollbar-width:none}
 html::-webkit-scrollbar{display:none}
 body{margin:0;min-width:320px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -14,6 +15,8 @@ img{display:block}
 h1,h2,p{margin:0}
 button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .portal{display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px 0 100px;min-height:100svh}
+.empty-page{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 0 calc(100px + env(safe-area-inset-bottom,0px));min-height:100svh}
+.empty-page p{font-size:14px;font-weight:400;line-height:20px;text-align:center;color:var(--text);overflow-wrap:break-word}
 .container{width:100%;max-width:var(--container);padding:0 16px}
 .card{background:var(--surface);border:1px solid var(--border);overflow:hidden}
 .profile{display:flex;flex-direction:column;align-items:center;gap:32px;padding:32px 16px;border-radius:24px}
