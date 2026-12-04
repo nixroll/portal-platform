@@ -1,4 +1,5 @@
 import { formatSelectionSummary } from './selection-summary.js?v=selection-tag-1';
+import { createBookingCalendar } from './booking-calendar.js?v=booking-calendar-1';
 
 const homePage = document.querySelector('#home');
 const emptyPage = document.querySelector('#empty-page');
@@ -23,6 +24,12 @@ const pageIcons = {
 let activePage;
 let activeFilter;
 let homeScroll = 0;
+let bookingReturnHash = '#home';
+const bookingPage = document.querySelector('#booking');
+const bottomNavigation = document.querySelector('.bottom-navigation');
+const bookingCalendar = createBookingCalendar(bookingPage, {
+  onBack: () => { location.hash = bookingReturnHash; },
+});
 
 function renderPage() {
   const [hash, category] = location.hash.slice(1).split('/');
@@ -31,10 +38,16 @@ function renderPage() {
   const nextFilter = servicePage?.filters.some(button => button.dataset.filter === category) ? category : 'all';
   if (nextPage === activePage && (!servicePage || nextFilter === activeFilter)) return;
   if (activePage === 'home' && nextPage !== 'home') homeScroll = window.scrollY;
+  if (nextPage === 'booking' && activePage && activePage !== 'booking') {
+    bookingReturnHash = activePage === 'catalog' && activeFilter !== 'all' ? `#catalog/${activeFilter}` : `#${activePage}`;
+  }
 
   homePage.hidden = nextPage !== 'home';
   for (const view of servicePages) view.element.hidden = view.page !== nextPage;
-  emptyPage.hidden = nextPage !== 'map' && nextPage !== 'booking';
+  emptyPage.hidden = nextPage !== 'map';
+  bookingPage.hidden = nextPage !== 'booking';
+  bottomNavigation.hidden = nextPage === 'booking';
+  document.documentElement.classList.toggle('booking-mode', nextPage === 'booking');
   emptyPage.setAttribute('aria-label', pageNames[nextPage]);
   if (servicePage) {
     for (const row of servicePage.items) {
@@ -61,6 +74,7 @@ function renderPage() {
   document.title = nextPage === 'home' ? 'George Heaton — Портал' : `${pageNames[nextPage]} — George Heaton — Портал`;
   activePage = nextPage;
   window.scrollTo({ top: nextPage === 'home' ? homeScroll : 0, behavior: 'instant' });
+  if (nextPage === 'booking') bookingCalendar.open();
 }
 
 window.addEventListener('hashchange', renderPage);
