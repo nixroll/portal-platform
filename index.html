@@ -11,8 +11,9 @@
     <link rel="preload" href="./assets/fonts/Inter-Medium.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="./assets/fonts/Inter-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="./assets/fonts/Inter-Bold.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="stylesheet" href="./styles.css?v=figma-content-2">
-    <script type="module" src="./app.js?v=figma-content-2"></script>
+    <link rel="preload" href="./assets/fonts/Inter-v3.19.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./styles.css?v=services-1">
+    <script type="module" src="./app.js?v=services-1"></script>
   </head>
   <body>
     <main class="portal" id="home">
@@ -54,7 +55,7 @@
 
       <div class="container">
         <section class="card services" id="services" aria-labelledby="services-title">
-          <button class="section-heading" type="button" aria-label="Открыть все услуги">
+          <button class="section-heading" type="button" aria-label="Открыть все услуги" data-action="catalog">
             <h2 id="services-title">Услуги</h2>
             <img src="./assets/imgChevronRight1.svg" alt="" width="10" height="14">
           </button>
@@ -63,7 +64,7 @@
             <button class="service" type="button"><span class="service-info"><img src="./assets/service-cap.jpg" alt="" width="60" height="60"><span class="service-text"><span class="service-name">Вышивка на кепку</span><span class="service-duration">90 минут</span></span></span><span class="price">99.99 BYN</span></button>
             <button class="service" type="button"><span class="service-info"><img src="./assets/service-cap.jpg" alt="" width="60" height="60"><span class="service-text"><span class="service-name">Вышивка на кепку</span><span class="service-duration">90 минут</span></span></span><span class="price">99.99 BYN</span></button>
           </div>
-          <button class="view-all" type="button">Смотреть все</button>
+          <button class="view-all" type="button" data-action="catalog">Смотреть все</button>
         </section>
       </div>
 
@@ -76,6 +77,176 @@
       </footer>
     </main>
 
+    <main class="catalog-page" id="catalog" aria-label="Услуги" hidden>
+      <header class="catalog-header">
+        <div class="catalog-filters" role="tablist" aria-label="Категории услуг">
+          <button class="catalog-filter" id="filter-all" type="button" role="tab" data-filter="all" aria-controls="catalog-results" aria-selected="true" tabindex="0">Все</button>
+          <button class="catalog-filter" id="filter-haircuts" type="button" role="tab" data-filter="haircuts" aria-controls="catalog-results" aria-selected="false" tabindex="-1">Стрижки</button>
+          <button class="catalog-filter" id="filter-beard" type="button" role="tab" data-filter="beard" aria-controls="catalog-results" aria-selected="false" tabindex="-1">Борода</button>
+          <button class="catalog-filter" id="filter-combo" type="button" role="tab" data-filter="combo" aria-controls="catalog-results" aria-selected="false" tabindex="-1">Комбо</button>
+          <button class="catalog-filter" id="filter-other" type="button" role="tab" data-filter="other" aria-controls="catalog-results" aria-selected="false" tabindex="-1">Другое</button>
+        </div>
+      </header>
+      <div class="container" id="catalog-results" role="tabpanel" aria-labelledby="filter-all">
+        <ul class="catalog-list">
+          <li class="product-row" data-categories="combo">
+            <div class="product-cover" aria-hidden="true">
+              <img src="./assets/service-01.png" alt="" width="84" height="84" draggable="false">
+            </div>
+            <div class="product-content">
+              <div class="product-heading">
+                <h2 class="product-name" id="service-1" title="Стрижка + камуфляж бороды">Стрижка + камуфляж бороды</h2>
+                <p class="product-details">75 рублей · 90 минут</p>
+              </div>
+              <button class="product-select" type="button" aria-label="Выбрать: Стрижка + камуфляж бороды">Выбрать</button>
+            </div>
+          </li>
+          <li class="product-row" data-categories="beard">
+            <div class="product-cover" aria-hidden="true">
+              <img src="./assets/service-cover-base.png" alt="" width="84" height="84" draggable="false">
+              <img src="./assets/service-02.png" alt="" width="84" height="84" draggable="false">
+            </div>
+            <div class="product-content">
+              <div class="product-heading">
+                <h2 class="product-name" id="service-2" title="Камуфляж бороды">Камуфляж бороды</h2>
+                <p class="product-details">30 рублей · 90 минут</p>
+              </div>
+              <button class="product-select" type="button" aria-label="Выбрать: Камуфляж бороды">Выбрать</button>
+            </div>
+          </li>
+          <li class="product-row" data-categories="haircuts">
+            <div class="product-cover" aria-hidden="true">
+              <img src="./assets/service-cover-base.png" alt="" width="84" height="84" draggable="false">
+              <img src="./assets/service-03.png" alt="" width="84" height="84" draggable="false">
+            </div>
+            <div class="product-content">
+              <div class="product-heading">
+                <h2 class="product-name" id="service-3" title="Камуфляж головы">Камуфляж головы</h2>
+                <p class="product-details">40 рублей · 90 минут</p>
+              </div>
+              <button class="product-select" type="button" aria-label="Выбрать: Камуфляж головы">Выбрать</button>
+            </div>
+          </li>
+          <li class="product-row" data-categories="combo">
+            <div class="product-cover" aria-hidden="true">
+              <img src="./assets/service-cover-base.png" alt="" width="84" height="84" draggable="false">
+              <img src="./assets/service-04.png" alt="" width="84" height="84" draggable="false">
+            </div>
+            <div class="product-content">
+              <div class="product-heading">
+                <h2 class="product-name" id="service-4" title="Стрижка головы + бороды">Стрижка головы + бороды</h2>
+                <p class="product-details">85 рублей · 90 минут</p>
+              </div>
+              <button class="product-select" type="button" aria-label="Выбрать: Стрижка головы + бороды">Выбрать</button>
+            </div>
+          </li>
+          <li class="product-row" data-categories="haircuts beard">
+            <div class="product-cover" aria-hidden="true">
+              <img src="./assets/service-cover-base.png" alt="" width="84" height="84" draggable="false">
+              <img src="./assets/service-05.png" alt="" width="84" height="84" draggable="false">
+            </div>
+            <div class="product-content">
+              <div class="product-heading">
+                <h2 class="product-name" id="service-5" title="Стрижка">Стрижка</h2>
+                <p class="product-details">65 рублей · 60 мин</p>
+              </div>
+              <button class="product-select" type="button" aria-label="Выбрать: Стрижка">Выбрать</button>
+            </div>
+          </li>
+          <li class="product-row" data-categories="haircuts combo">
+            <div class="product-cover" aria-hidden="true">
+              <img src="./assets/service-cover-base.png" alt="" width="84" height="84" draggable="false">
+              <img src="./assets/service-06.png" alt="" width="84" height="84" draggable="false">
+            </div>
+            <div class="product-content">
+              <div class="product-heading">
+                <h2 class="product-name" id="service-6" title="Стрижка + камуфляж головы">Стрижка + камуфляж головы</h2>
+                <p class="product-details">95 рублей · 90 мин</p>
+              </div>
+              <button class="product-select" type="button" aria-label="Выбрать: Стрижка + камуфляж головы">Выбрать</button>
+            </div>
+          </li>
+          <li class="product-row" data-categories="beard">
+            <div class="product-cover" aria-hidden="true">
+              <img src="./assets/service-cover-base.png" alt="" width="84" height="84" draggable="false">
+              <img src="./assets/service-07.png" alt="" width="84" height="84" draggable="false">
+            </div>
+            <div class="product-content">
+              <div class="product-heading">
+                <h2 class="product-name" id="service-7" title="Стрижка бороды">Стрижка бороды</h2>
+                <p class="product-details">50 рублей · 60 мин</p>
+              </div>
+              <button class="product-select" type="button" aria-label="Выбрать: Стрижка бороды">Выбрать</button>
+            </div>
+          </li>
+          <li class="product-row" data-categories="haircuts">
+            <div class="product-cover" aria-hidden="true">
+              <img src="./assets/service-cover-base.png" alt="" width="84" height="84" draggable="false">
+              <img src="./assets/service-08.png" alt="" width="84" height="84" draggable="false">
+            </div>
+            <div class="product-content">
+              <div class="product-heading">
+                <h2 class="product-name" id="service-8" title="Детская стрижка до 14 лет">Детская стрижка до 14 лет</h2>
+                <p class="product-details">50 рублей · 60 мин</p>
+              </div>
+              <button class="product-select" type="button" aria-label="Выбрать: Детская стрижка до 14 лет">Выбрать</button>
+            </div>
+          </li>
+          <li class="product-row" data-categories="haircuts">
+            <div class="product-cover" aria-hidden="true">
+              <img src="./assets/service-cover-base.png" alt="" width="84" height="84" draggable="false">
+              <img src="./assets/service-09.png" alt="" width="84" height="84" draggable="false">
+            </div>
+            <div class="product-content">
+              <div class="product-heading">
+                <h2 class="product-name" id="service-9" title="Стрижка машинкой">Стрижка машинкой</h2>
+                <p class="product-details">50 рублей · 60 мин</p>
+              </div>
+              <button class="product-select" type="button" aria-label="Выбрать: Стрижка машинкой">Выбрать</button>
+            </div>
+          </li>
+          <li class="product-row" data-categories="haircuts combo">
+            <div class="product-cover" aria-hidden="true">
+              <img src="./assets/service-cover-base.png" alt="" width="84" height="84" draggable="false">
+              <img src="./assets/service-10.png" alt="" width="84" height="84" draggable="false">
+            </div>
+            <div class="product-content">
+              <div class="product-heading">
+                <h2 class="product-name" id="service-10" title="Стрижка машинкой + камуфляж головы">Стрижка машинкой + камуфляж головы</h2>
+                <p class="product-details">85 рублей · 90 мин</p>
+              </div>
+              <button class="product-select" type="button" aria-label="Выбрать: Стрижка машинкой + камуфляж головы">Выбрать</button>
+            </div>
+          </li>
+          <li class="product-row" data-categories="haircuts">
+            <div class="product-cover" aria-hidden="true">
+              <img src="./assets/service-cover-base.png" alt="" width="84" height="84" draggable="false">
+              <img src="./assets/service-11.png" alt="" width="84" height="84" draggable="false">
+            </div>
+            <div class="product-content">
+              <div class="product-heading">
+                <h2 class="product-name" id="service-11" title="Стрижка удлиненная">Стрижка удлиненная</h2>
+                <p class="product-details">85 рублей · 90 мин</p>
+              </div>
+              <button class="product-select" type="button" aria-label="Выбрать: Стрижка удлиненная">Выбрать</button>
+            </div>
+          </li>
+          <li class="product-row" data-categories="other">
+            <div class="product-cover" aria-hidden="true">
+              <img class="product-placeholder" src="./assets/service-sparkle.svg" alt="">
+            </div>
+            <div class="product-content">
+              <div class="product-heading">
+                <h2 class="product-name" id="service-12" title="Удаление волос воском">Удаление волос воском</h2>
+                <p class="product-details">10 рублей · 10 мин</p>
+              </div>
+              <button class="product-select" type="button" aria-label="Выбрать: Удаление волос воском">Выбрать</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </main>
+
     <main class="empty-page" id="empty-page" aria-label="Каталог" hidden>
       <div class="container"><p>Страница пуста</p></div>
     </main>
@@ -83,8 +254,8 @@
     <nav class="bottom-navigation" aria-label="Главная навигация">
       <div class="navigation-container">
         <div class="navigation-group">
-          <a class="tab active" href="#home" data-page="home" aria-label="Главная" aria-current="page"><img src="./assets/imgSafariFill2.svg" alt=""></a>
-          <a class="tab" href="#catalog" data-page="catalog" aria-label="Каталог"><img src="./assets/imgTag2.svg" alt=""></a>
+          <a class="tab active" href="#home" data-page="home" aria-label="Главная" aria-current="page"><img src="./assets/nav-home-selected-v2.svg" alt=""></a>
+          <a class="tab" href="#catalog" data-page="catalog" aria-label="Услуги"><img src="./assets/imgTag2.svg" alt=""></a>
           <a class="tab" href="#map" data-page="map" aria-label="Карта"><img src="./assets/imgMap2.svg" alt=""></a>
         </div>
         <div class="navigation-group booking-group">
