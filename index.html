@@ -12,8 +12,8 @@
     <link rel="preload" href="./assets/fonts/Inter-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="./assets/fonts/Inter-Bold.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="./assets/fonts/Inter-v3.19.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./styles.css?v=services-2">
-    <script type="module" src="./app.js?v=services-1"></script>
+    <link rel="stylesheet" href="./styles.css?v=service-cards-1">
+    <script type="module" src="./app.js?v=service-cards-1"></script>
   </head>
   <body>
     <main class="portal" id="home">
@@ -77,7 +77,7 @@
       </footer>
     </main>
 
-    <main class="catalog-page" id="catalog" aria-label="Услуги" hidden>
+    <main class="catalog-page" id="catalog" data-service-page="catalog" aria-label="Услуги" hidden>
       <header class="catalog-header">
         <div class="catalog-filters" role="tablist" aria-label="Категории услуг">
           <button class="catalog-filter" id="filter-all" type="button" role="tab" data-filter="all" aria-controls="catalog-results" aria-selected="true" tabindex="0">Все</button>
@@ -247,6 +247,48 @@
       </div>
     </main>
 
+    <main class="catalog-page" id="service-cards-preview" data-service-page="map" aria-label="Карточки услуг" hidden>
+      <header class="catalog-header">
+        <div class="catalog-filters" role="tablist" aria-label="Категории услуг">
+          <button class="catalog-filter" id="preview-filter-all" type="button" role="tab" data-filter="all" aria-controls="preview-catalog-results" aria-selected="true" tabindex="0">Все</button>
+          <button class="catalog-filter" id="preview-filter-haircuts" type="button" role="tab" data-filter="haircuts" aria-controls="preview-catalog-results" aria-selected="false" tabindex="-1">Стрижки</button>
+          <button class="catalog-filter" id="preview-filter-beard" type="button" role="tab" data-filter="beard" aria-controls="preview-catalog-results" aria-selected="false" tabindex="-1">Борода</button>
+          <button class="catalog-filter" id="preview-filter-combo" type="button" role="tab" data-filter="combo" aria-controls="preview-catalog-results" aria-selected="false" tabindex="-1">Комбо</button>
+          <button class="catalog-filter" id="preview-filter-other" type="button" role="tab" data-filter="other" aria-controls="preview-catalog-results" aria-selected="false" tabindex="-1">Другое</button>
+        </div>
+      </header>
+      <div class="container" id="preview-catalog-results" role="tabpanel" aria-labelledby="preview-filter-all">
+        <ul class="catalog-list">
+          <li class="card service-preview-card" data-categories="haircuts combo">
+            <div class="preview-card-body">
+              <div class="preview-card-image"><img src="./assets/service-preview-64.png" alt="" width="70" height="70"></div>
+              <div class="preview-card-copy">
+                <h2 class="preview-card-title">Стрижка машинкой + камуфляж головы</h2>
+                <p class="preview-card-duration">90 минут</p>
+              </div>
+            </div>
+            <div class="preview-card-footer">
+              <p class="preview-card-price">75 рублей</p>
+              <button class="price" type="button" aria-label="Выбрать: Стрижка машинкой + камуфляж головы">Выбрать</button>
+            </div>
+          </li>
+          <li class="card service-preview-card compact" data-categories="combo">
+            <div class="preview-card-body">
+              <div class="preview-card-image"><img src="./assets/service-preview-60.png" alt="" width="66" height="66"></div>
+              <div class="preview-card-copy">
+                <h2 class="preview-card-title">Стрижка + камуфляж бороды</h2>
+                <p class="preview-card-duration">90 минут</p>
+              </div>
+            </div>
+            <div class="preview-card-footer">
+              <p class="preview-card-price">75 рублей · 90 минут</p>
+              <button class="price" type="button" aria-label="Выбрать: Стрижка + камуфляж бороды">Выбрать</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </main>
+
     <main class="empty-page" id="empty-page" aria-label="Каталог" hidden>
       <div class="container"><p>Страница пуста</p></div>
     </main>
@@ -256,7 +298,7 @@
         <div class="navigation-group">
           <a class="tab active" href="#home" data-page="home" aria-label="Главная" aria-current="page"><img src="./assets/nav-home-selected-v2.svg" alt=""></a>
           <a class="tab" href="#catalog" data-page="catalog" aria-label="Услуги"><img src="./assets/imgTag2.svg" alt=""></a>
-          <a class="tab" href="#map" data-page="map" aria-label="Карта"><img src="./assets/imgMap2.svg" alt=""></a>
+          <a class="tab" href="#map" data-page="map" aria-label="Карточки услуг"><img src="./assets/imgMap2.svg" alt=""></a>
         </div>
         <div class="navigation-group booking-group">
           <a class="tab" href="#booking" data-page="booking" aria-label="Запись"><img src="./assets/imgCalendarDay1.svg" alt=""></a>

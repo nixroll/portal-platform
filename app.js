@@ -1,11 +1,21 @@
 const homePage = document.querySelector('#home');
-const catalogPage = document.querySelector('#catalog');
 const emptyPage = document.querySelector('#empty-page');
 const pageLinks = [...document.querySelectorAll('[data-page]')];
-const filterButtons = [...document.querySelectorAll('[data-filter]')];
-const productRows = [...document.querySelectorAll('.product-row')];
-const catalogResults = document.querySelector('#catalog-results');
-const pageNames = { home: 'Главная', catalog: 'Услуги', map: 'Карта', booking: 'Запись' };
+// Reuse the catalog rows so both comparison views share the same service content.
+const previewList = document.querySelector('#service-cards-preview .catalog-list');
+for (const row of document.querySelectorAll('#catalog .product-row')) {
+  const copy = row.cloneNode(true);
+  for (const element of copy.querySelectorAll('[id]')) element.id = `preview-${element.id}`;
+  previewList.append(copy);
+}
+const servicePages = [...document.querySelectorAll('[data-service-page]')].map(element => ({
+  element,
+  page: element.dataset.servicePage,
+  filters: [...element.querySelectorAll('[data-filter]')],
+  items: [...element.querySelectorAll('[data-categories]')],
+  results: element.querySelector('[role="tabpanel"]'),
+}));
+const pageNames = { home: 'Главная', catalog: 'Услуги', map: 'Карточки услуг', booking: 'Запись' };
 const pageIcons = {
   home: { normal: './assets/nav-home.svg', selected: './assets/nav-home-selected-v2.svg' },
   catalog: { normal: './assets/imgTag2.svg', selected: './assets/nav-catalog-selected-v2.svg' },
@@ -19,26 +29,28 @@ let homeScroll = 0;
 function renderPage() {
   const [hash, category] = location.hash.slice(1).split('/');
   const nextPage = Object.hasOwn(pageNames, hash) ? hash : 'home';
-  const nextFilter = filterButtons.some(button => button.dataset.filter === category) ? category : 'all';
-  if (nextPage === activePage && (nextPage !== 'catalog' || nextFilter === activeFilter)) return;
+  const servicePage = servicePages.find(view => view.page === nextPage);
+  const nextFilter = servicePage?.filters.some(button => button.dataset.filter === category) ? category : 'all';
+  if (nextPage === activePage && (!servicePage || nextFilter === activeFilter)) return;
   if (activePage === 'home' && nextPage !== 'home') homeScroll = window.scrollY;
 
   homePage.hidden = nextPage !== 'home';
-  catalogPage.hidden = nextPage !== 'catalog';
-  emptyPage.hidden = nextPage === 'home' || nextPage === 'catalog';
+  for (const view of servicePages) view.element.hidden = view.page !== nextPage;
+  emptyPage.hidden = nextPage !== 'booking';
   emptyPage.setAttribute('aria-label', pageNames[nextPage]);
-  if (nextPage === 'catalog') {
-    for (const row of productRows) {
+  if (servicePage) {
+    for (const row of servicePage.items) {
       row.hidden = nextFilter !== 'all' && !row.dataset.categories.split(' ').includes(nextFilter);
     }
-    for (const button of filterButtons) {
+    for (const button of servicePage.filters) {
       const selected = button.dataset.filter === nextFilter;
       button.setAttribute('aria-selected', String(selected));
       button.tabIndex = selected ? 0 : -1;
     }
-    catalogResults.setAttribute('aria-labelledby', `filter-${nextFilter}`);
+    const selectedFilter = servicePage.filters.find(button => button.dataset.filter === nextFilter);
+    servicePage.results.setAttribute('aria-labelledby', selectedFilter.id);
     activeFilter = nextFilter;
-    revealFilter(filterButtons.find(button => button.dataset.filter === nextFilter));
+    revealFilter(selectedFilter);
   }
   for (const link of pageLinks) {
     const selected = link.dataset.page === nextPage;
@@ -63,9 +75,9 @@ function revealFilter(button) {
   else if (right > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = right - strip.clientWidth;
 }
 
-function selectFilter(button) {
-  const hash = button.dataset.filter === 'all' ? '#catalog' : `#catalog/${button.dataset.filter}`;
-  // Keep keyboard focus in the selector when returning to the #catalog anchor.
+function selectFilter(button, page) {
+  const hash = button.dataset.filter === 'all' ? `#${page}` : `#${page}/${button.dataset.filter}`;
+  // Keep keyboard focus in the selector when returning to the page anchor.
   if (location.hash !== hash) {
     history.pushState(null, '', hash);
     renderPage();
@@ -73,19 +85,21 @@ function selectFilter(button) {
   revealFilter(button);
 }
 
-for (const [index, button] of filterButtons.entries()) {
-  button.addEventListener('click', () => selectFilter(button));
-  button.addEventListener('keydown', event => {
-    let target;
-    if (event.key === 'ArrowRight') target = filterButtons[(index + 1) % filterButtons.length];
-    if (event.key === 'ArrowLeft') target = filterButtons[(index - 1 + filterButtons.length) % filterButtons.length];
-    if (event.key === 'Home') target = filterButtons[0];
-    if (event.key === 'End') target = filterButtons.at(-1);
-    if (!target) return;
-    event.preventDefault();
-    target.focus({ preventScroll: true });
-    selectFilter(target);
-  });
+for (const view of servicePages) {
+  for (const [index, button] of view.filters.entries()) {
+    button.addEventListener('click', () => selectFilter(button, view.page));
+    button.addEventListener('keydown', event => {
+      let target;
+      if (event.key === 'ArrowRight') target = view.filters[(index + 1) % view.filters.length];
+      if (event.key === 'ArrowLeft') target = view.filters[(index - 1 + view.filters.length) % view.filters.length];
+      if (event.key === 'Home') target = view.filters[0];
+      if (event.key === 'End') target = view.filters.at(-1);
+      if (!target) return;
+      event.preventDefault();
+      target.focus({ preventScroll: true });
+      selectFilter(target, view.page);
+    });
+  }
 }
 
 for (const button of document.querySelectorAll('[data-action="catalog"]')) {
