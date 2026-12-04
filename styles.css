@@ -123,10 +123,10 @@ html.booking-mode{background:#000;scroll-padding-bottom:108px;--selection-space:
 .booking-back{display:flex;align-items:center;justify-content:center;flex:none;width:48px;height:48px;border-radius:999px}
 .booking-week-nav{display:flex;flex:none;width:92px;height:48px;border-radius:999px}
 .booking-week-nav button{display:flex;align-items:center;justify-content:center;width:46px;height:48px;border-radius:999px}
-.booking-week-nav button:first-child img{transform:translateX(4.62085px)}
-.booking-week-nav button:last-child img{transform:translateX(-4.62085px)}
+.booking-week-nav button:first-child img{transform:translateX(.62085px)}
+.booking-week-nav button:last-child img{transform:translateX(-.62085px)}
 .booking-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-.booking-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;height:64px;border-radius:999px;color:rgba(255,255,255,.9)}
+.booking-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;height:64px;border-radius:999px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.9)}
 .booking-weekday{font-size:12px;font-weight:400;line-height:18px}
 .booking-day-number{font-size:15px;font-weight:600;line-height:18px}
 .booking-day:disabled{background:none;color:rgba(255,255,255,.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);cursor:default}
@@ -134,7 +134,7 @@ html.booking-mode{background:#000;scroll-padding-bottom:108px;--selection-space:
 .booking-day[aria-pressed=true],.booking-time[aria-pressed=true]{background:rgba(255,255,255,.8);color:#000;box-shadow:inset 0 0 0 1px #fff}
 .booking-day[aria-pressed=true]::before,.booking-time[aria-pressed=true]::before{display:none}
 .booking-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
-.booking-time{display:flex;align-items:center;justify-content:center;min-width:0;height:64px;border-radius:16px;color:rgba(255,255,255,.9);font-size:14px;font-weight:500;line-height:20px}
+.booking-time{display:flex;align-items:center;justify-content:center;min-width:0;height:64px;border-radius:16px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.9);font-size:14px;font-weight:500;line-height:20px}
 .booking-footer{bottom:0;background:linear-gradient(180deg,transparent,#000 22px)}
 .booking-footer-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:var(--container);padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));pointer-events:auto}
 .booking-month{display:flex;align-items:center;justify-content:center;height:48px;min-width:108px;padding:0 19px;border-radius:999px;color:#f5f5f5;font-size:17px;font-weight:500;line-height:22px;letter-spacing:-.43px}
@@ -146,4 +146,4 @@ html.booking-mode{background:#000;scroll-padding-bottom:108px;--selection-space:
 .booking-time:disabled{background:none;color:rgba(255,255,255,.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);cursor:default}
 .booking-time:disabled::before{display:none}
 @media(max-width:359px){.booking-header h1{left:calc(50% - 12px);font-size:16px}.booking-days{gap:5px}.booking-weekday{font-size:11px}}
-@media(hover:hover){.booking-time:not(:disabled):not([aria-pressed=true]):hover,.booking-day:not(:disabled):not([aria-pressed=true]):hover{background-color:rgba(255,255,255,.1)}.booking-back:hover,.booking-month:hover{background-color:rgba(255,255,255,.1)}}
+@media(hover:hover){.booking-back:hover,.booking-month:hover{background-color:rgba(255,255,255,.1)}}
