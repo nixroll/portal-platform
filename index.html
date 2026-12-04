@@ -3,17 +3,13 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#0d0d0d">
+    <meta name="theme-color" content="#000000">
     <meta name="description" content="George Heaton — работы, услуги и цены. Los Angeles, CA.">
     <title>George Heaton — Портал</title>
     <link rel="icon" href="./assets/profile-avatar.jpg" type="image/jpeg">
-    <link rel="preload" href="./assets/fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="preload" href="./assets/fonts/Inter-Medium.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="preload" href="./assets/fonts/Inter-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="preload" href="./assets/fonts/Inter-Bold.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="./assets/fonts/Inter-v3.19.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./styles.css?v=booking-limits-1">
-    <script type="module" src="./app.js?v=booking-limits-1"></script>
+    <link rel="stylesheet" href="./styles.css?v=portal-anchors-1">
+    <script type="module" src="./app.js?v=portal-anchors-1"></script>
   </head>
   <body>
     <main class="portal" id="home">
@@ -28,16 +24,14 @@
           </div>
           <div class="profile-actions">
             <button class="pill primary" type="button" data-action="booking">Записаться</button>
-            <button class="pill secondary" type="button">Контакты</button>
+            <a class="pill secondary" href="#map">Контакты</a>
           </div>
         </section>
       </div>
 
-      <div class="container">
-        <section class="card works" aria-labelledby="works-title">
-          <div class="section-heading">
-            <h2 id="works-title">Работы</h2>
-          </div>
+      <section class="container portal-section" aria-labelledby="works-title">
+        <h2 class="section-title" id="works-title">Портфолио</h2>
+        <div class="card works">
           <div class="gallery" aria-label="Работы мастера" tabindex="0">
             <div class="work"><img src="./assets/work-1.jpg" alt="Улица с деревьями и припаркованными автомобилями" width="240" height="240" draggable="false"></div>
             <div class="work"><img src="./assets/work-2.jpg" alt="Чёрный автомобиль у дома" width="240" height="240" draggable="false"></div>
@@ -50,52 +44,19 @@
             <div class="work"><img src="./assets/work-9.jpg" alt="Работа George Heaton — фото 9" width="240" height="240" draggable="false"></div>
             <div class="work"><img src="./assets/work-10.jpg" alt="Работа George Heaton — фото 10" width="240" height="240" draggable="false"></div>
           </div>
-        </section>
-      </div>
-
-      <div class="container">
-        <section class="card services" id="services" aria-labelledby="services-title">
-          <button class="section-heading" type="button" aria-label="Открыть все услуги" data-action="catalog">
-            <h2 id="services-title">Услуги</h2>
-            <img src="./assets/imgChevronRight1.svg" alt="" width="10" height="14">
-          </button>
-          <div class="service-list">
-            <button class="service" type="button"><span class="service-info"><img src="./assets/service-cap.jpg" alt="" width="60" height="60"><span class="service-text"><span class="service-name">Вышивка на кепку</span><span class="service-duration">90 минут</span></span></span><span class="price">99.99 BYN</span></button>
-            <button class="service" type="button"><span class="service-info"><img src="./assets/service-cap.jpg" alt="" width="60" height="60"><span class="service-text"><span class="service-name">Вышивка на кепку</span><span class="service-duration">90 минут</span></span></span><span class="price">99.99 BYN</span></button>
-            <button class="service" type="button"><span class="service-info"><img src="./assets/service-cap.jpg" alt="" width="60" height="60"><span class="service-text"><span class="service-name">Вышивка на кепку</span><span class="service-duration">90 минут</span></span></span><span class="price">99.99 BYN</span></button>
-          </div>
-          <button class="view-all" type="button" data-action="catalog">Смотреть все</button>
-        </section>
-      </div>
-
-      <footer class="container social-container">
-        <div class="socials" aria-label="Социальные сети мастера">
-          <button class="social" type="button" aria-label="Instagram"><img src="./assets/imgSocialIcon.svg" alt="" width="24" height="24"></button>
-          <button class="social" type="button" aria-label="Telegram"><img src="./assets/imgSocialIcon1.svg" alt="" width="24" height="24"></button>
-          <button class="social" type="button" aria-label="TikTok"><img src="./assets/imgSocialIcon2.svg" alt="" width="24" height="24"></button>
         </div>
-      </footer>
-    </main>
+      </section>
 
-    <main class="catalog-page" id="catalog" data-service-page="catalog" aria-label="Услуги" hidden>
-      <header class="catalog-header">
-        <div class="catalog-filters" role="tablist" aria-label="Категории услуг">
-          <button class="catalog-filter" id="filter-all" type="button" role="tab" data-filter="all" aria-controls="catalog-results" aria-selected="true" tabindex="0">Все</button>
-          <button class="catalog-filter" id="filter-haircuts" type="button" role="tab" data-filter="haircuts" aria-controls="catalog-results" aria-selected="false" tabindex="-1">Стрижки</button>
-          <button class="catalog-filter" id="filter-beard" type="button" role="tab" data-filter="beard" aria-controls="catalog-results" aria-selected="false" tabindex="-1">Борода</button>
-          <button class="catalog-filter" id="filter-combo" type="button" role="tab" data-filter="combo" aria-controls="catalog-results" aria-selected="false" tabindex="-1">Комбо</button>
-          <button class="catalog-filter" id="filter-other" type="button" role="tab" data-filter="other" aria-controls="catalog-results" aria-selected="false" tabindex="-1">Другое</button>
-        </div>
-      </header>
-      <div class="container" id="catalog-results" role="tabpanel" aria-labelledby="filter-all">
+      <section class="container portal-section" id="catalog" aria-labelledby="services-title">
+        <h2 class="section-title" id="services-title">Услуги</h2>
         <ul class="catalog-list">
-          <li class="catalog-card" data-categories="combo" data-price="75" data-minutes="90" data-service="service-1">
+          <li class="catalog-card" data-price="75" data-minutes="90" data-service="service-1">
             <div class="catalog-card-body">
               <div class="catalog-card-cover" aria-hidden="true">
                 <img src="./assets/service-01.png" alt="" width="64" height="64" draggable="false">
               </div>
               <div class="catalog-card-copy">
-                <h2 class="catalog-card-title" id="service-1" title="Стрижка + камуфляж бороды">Стрижка + камуфляж бороды</h2>
+                <h3 class="catalog-card-title" id="service-1" title="Стрижка + камуфляж бороды">Стрижка + камуфляж бороды</h3>
                 <p class="catalog-card-duration">90 минут</p>
               </div>
             </div>
@@ -104,14 +65,14 @@
               <button class="catalog-card-select" type="button" aria-pressed="false" aria-label="Выбрать: Стрижка + камуфляж бороды">Выбрать</button>
             </div>
           </li>
-          <li class="catalog-card" data-categories="beard" data-price="30" data-minutes="90" data-service="service-2">
+          <li class="catalog-card" data-price="30" data-minutes="90" data-service="service-2">
             <div class="catalog-card-body">
               <div class="catalog-card-cover" aria-hidden="true">
                 <img src="./assets/service-cover-base.png" alt="" width="64" height="64" draggable="false">
                 <img src="./assets/service-02.png" alt="" width="64" height="64" draggable="false">
               </div>
               <div class="catalog-card-copy">
-                <h2 class="catalog-card-title" id="service-2" title="Камуфляж бороды">Камуфляж бороды</h2>
+                <h3 class="catalog-card-title" id="service-2" title="Камуфляж бороды">Камуфляж бороды</h3>
                 <p class="catalog-card-duration">90 минут</p>
               </div>
             </div>
@@ -120,14 +81,14 @@
               <button class="catalog-card-select" type="button" aria-pressed="false" aria-label="Выбрать: Камуфляж бороды">Выбрать</button>
             </div>
           </li>
-          <li class="catalog-card" data-categories="haircuts" data-price="40" data-minutes="90" data-service="service-3">
+          <li class="catalog-card" data-price="40" data-minutes="90" data-service="service-3">
             <div class="catalog-card-body">
               <div class="catalog-card-cover" aria-hidden="true">
                 <img src="./assets/service-cover-base.png" alt="" width="64" height="64" draggable="false">
                 <img src="./assets/service-03.png" alt="" width="64" height="64" draggable="false">
               </div>
               <div class="catalog-card-copy">
-                <h2 class="catalog-card-title" id="service-3" title="Камуфляж головы">Камуфляж головы</h2>
+                <h3 class="catalog-card-title" id="service-3" title="Камуфляж головы">Камуфляж головы</h3>
                 <p class="catalog-card-duration">90 минут</p>
               </div>
             </div>
@@ -136,14 +97,14 @@
               <button class="catalog-card-select" type="button" aria-pressed="false" aria-label="Выбрать: Камуфляж головы">Выбрать</button>
             </div>
           </li>
-          <li class="catalog-card" data-categories="combo" data-price="85" data-minutes="90" data-service="service-4">
+          <li class="catalog-card" data-price="85" data-minutes="90" data-service="service-4">
             <div class="catalog-card-body">
               <div class="catalog-card-cover" aria-hidden="true">
                 <img src="./assets/service-cover-base.png" alt="" width="64" height="64" draggable="false">
                 <img src="./assets/service-04.png" alt="" width="64" height="64" draggable="false">
               </div>
               <div class="catalog-card-copy">
-                <h2 class="catalog-card-title" id="service-4" title="Стрижка головы + бороды">Стрижка головы + бороды</h2>
+                <h3 class="catalog-card-title" id="service-4" title="Стрижка головы + бороды">Стрижка головы + бороды</h3>
                 <p class="catalog-card-duration">90 минут</p>
               </div>
             </div>
@@ -152,15 +113,15 @@
               <button class="catalog-card-select" type="button" aria-pressed="false" aria-label="Выбрать: Стрижка головы + бороды">Выбрать</button>
             </div>
           </li>
-          <li class="catalog-card" data-categories="haircuts beard" data-price="65" data-minutes="60" data-service="service-5">
+          <li class="catalog-card" data-price="65" data-minutes="60" data-service="service-5">
             <div class="catalog-card-body">
               <div class="catalog-card-cover" aria-hidden="true">
                 <img src="./assets/service-cover-base.png" alt="" width="64" height="64" draggable="false">
                 <img src="./assets/service-05.png" alt="" width="64" height="64" draggable="false">
               </div>
               <div class="catalog-card-copy">
-                <h2 class="catalog-card-title" id="service-5" title="Стрижка">Стрижка</h2>
-                <p class="catalog-card-duration">60 мин</p>
+                <h3 class="catalog-card-title" id="service-5" title="Стрижка">Стрижка</h3>
+                <p class="catalog-card-duration">60 минут</p>
               </div>
             </div>
             <div class="catalog-card-footer">
@@ -168,15 +129,15 @@
               <button class="catalog-card-select" type="button" aria-pressed="false" aria-label="Выбрать: Стрижка">Выбрать</button>
             </div>
           </li>
-          <li class="catalog-card" data-categories="haircuts combo" data-price="95" data-minutes="90" data-service="service-6">
+          <li class="catalog-card" data-price="95" data-minutes="90" data-service="service-6">
             <div class="catalog-card-body">
               <div class="catalog-card-cover" aria-hidden="true">
                 <img src="./assets/service-cover-base.png" alt="" width="64" height="64" draggable="false">
                 <img src="./assets/service-06.png" alt="" width="64" height="64" draggable="false">
               </div>
               <div class="catalog-card-copy">
-                <h2 class="catalog-card-title" id="service-6" title="Стрижка + камуфляж головы">Стрижка + камуфляж головы</h2>
-                <p class="catalog-card-duration">90 мин</p>
+                <h3 class="catalog-card-title" id="service-6" title="Стрижка + камуфляж головы">Стрижка + камуфляж головы</h3>
+                <p class="catalog-card-duration">90 минут</p>
               </div>
             </div>
             <div class="catalog-card-footer">
@@ -184,15 +145,15 @@
               <button class="catalog-card-select" type="button" aria-pressed="false" aria-label="Выбрать: Стрижка + камуфляж головы">Выбрать</button>
             </div>
           </li>
-          <li class="catalog-card" data-categories="beard" data-price="50" data-minutes="60" data-service="service-7">
+          <li class="catalog-card" data-price="50" data-minutes="60" data-service="service-7">
             <div class="catalog-card-body">
               <div class="catalog-card-cover" aria-hidden="true">
                 <img src="./assets/service-cover-base.png" alt="" width="64" height="64" draggable="false">
                 <img src="./assets/service-07.png" alt="" width="64" height="64" draggable="false">
               </div>
               <div class="catalog-card-copy">
-                <h2 class="catalog-card-title" id="service-7" title="Стрижка бороды">Стрижка бороды</h2>
-                <p class="catalog-card-duration">60 мин</p>
+                <h3 class="catalog-card-title" id="service-7" title="Стрижка бороды">Стрижка бороды</h3>
+                <p class="catalog-card-duration">60 минут</p>
               </div>
             </div>
             <div class="catalog-card-footer">
@@ -200,15 +161,15 @@
               <button class="catalog-card-select" type="button" aria-pressed="false" aria-label="Выбрать: Стрижка бороды">Выбрать</button>
             </div>
           </li>
-          <li class="catalog-card" data-categories="haircuts" data-price="50" data-minutes="60" data-service="service-8">
+          <li class="catalog-card" data-price="50" data-minutes="60" data-service="service-8">
             <div class="catalog-card-body">
               <div class="catalog-card-cover" aria-hidden="true">
                 <img src="./assets/service-cover-base.png" alt="" width="64" height="64" draggable="false">
                 <img src="./assets/service-08.png" alt="" width="64" height="64" draggable="false">
               </div>
               <div class="catalog-card-copy">
-                <h2 class="catalog-card-title" id="service-8" title="Детская стрижка до 14 лет">Детская стрижка до 14 лет</h2>
-                <p class="catalog-card-duration">60 мин</p>
+                <h3 class="catalog-card-title" id="service-8" title="Детская стрижка до 14 лет">Детская стрижка до 14 лет</h3>
+                <p class="catalog-card-duration">60 минут</p>
               </div>
             </div>
             <div class="catalog-card-footer">
@@ -216,15 +177,15 @@
               <button class="catalog-card-select" type="button" aria-pressed="false" aria-label="Выбрать: Детская стрижка до 14 лет">Выбрать</button>
             </div>
           </li>
-          <li class="catalog-card" data-categories="haircuts" data-price="50" data-minutes="60" data-service="service-9">
+          <li class="catalog-card" data-price="50" data-minutes="60" data-service="service-9">
             <div class="catalog-card-body">
               <div class="catalog-card-cover" aria-hidden="true">
                 <img src="./assets/service-cover-base.png" alt="" width="64" height="64" draggable="false">
                 <img src="./assets/service-09.png" alt="" width="64" height="64" draggable="false">
               </div>
               <div class="catalog-card-copy">
-                <h2 class="catalog-card-title" id="service-9" title="Стрижка машинкой">Стрижка машинкой</h2>
-                <p class="catalog-card-duration">60 мин</p>
+                <h3 class="catalog-card-title" id="service-9" title="Стрижка машинкой">Стрижка машинкой</h3>
+                <p class="catalog-card-duration">60 минут</p>
               </div>
             </div>
             <div class="catalog-card-footer">
@@ -232,15 +193,15 @@
               <button class="catalog-card-select" type="button" aria-pressed="false" aria-label="Выбрать: Стрижка машинкой">Выбрать</button>
             </div>
           </li>
-          <li class="catalog-card" data-categories="haircuts combo" data-price="85" data-minutes="90" data-service="service-10">
+          <li class="catalog-card" data-price="85" data-minutes="90" data-service="service-10">
             <div class="catalog-card-body">
               <div class="catalog-card-cover" aria-hidden="true">
                 <img src="./assets/service-cover-base.png" alt="" width="64" height="64" draggable="false">
                 <img src="./assets/service-10.png" alt="" width="64" height="64" draggable="false">
               </div>
               <div class="catalog-card-copy">
-                <h2 class="catalog-card-title" id="service-10" title="Стрижка машинкой + камуфляж головы">Стрижка машинкой + камуфляж головы</h2>
-                <p class="catalog-card-duration">90 мин</p>
+                <h3 class="catalog-card-title" id="service-10" title="Стрижка машинкой + камуфляж головы">Стрижка машинкой + камуфляж головы</h3>
+                <p class="catalog-card-duration">90 минут</p>
               </div>
             </div>
             <div class="catalog-card-footer">
@@ -248,15 +209,15 @@
               <button class="catalog-card-select" type="button" aria-pressed="false" aria-label="Выбрать: Стрижка машинкой + камуфляж головы">Выбрать</button>
             </div>
           </li>
-          <li class="catalog-card" data-categories="haircuts" data-price="85" data-minutes="90" data-service="service-11">
+          <li class="catalog-card" data-price="85" data-minutes="90" data-service="service-11">
             <div class="catalog-card-body">
               <div class="catalog-card-cover" aria-hidden="true">
                 <img src="./assets/service-cover-base.png" alt="" width="64" height="64" draggable="false">
                 <img src="./assets/service-11.png" alt="" width="64" height="64" draggable="false">
               </div>
               <div class="catalog-card-copy">
-                <h2 class="catalog-card-title" id="service-11" title="Стрижка удлиненная">Стрижка удлиненная</h2>
-                <p class="catalog-card-duration">90 мин</p>
+                <h3 class="catalog-card-title" id="service-11" title="Стрижка удлиненная">Стрижка удлиненная</h3>
+                <p class="catalog-card-duration">90 минут</p>
               </div>
             </div>
             <div class="catalog-card-footer">
@@ -264,14 +225,14 @@
               <button class="catalog-card-select" type="button" aria-pressed="false" aria-label="Выбрать: Стрижка удлиненная">Выбрать</button>
             </div>
           </li>
-          <li class="catalog-card" data-categories="other" data-price="10" data-minutes="10" data-service="service-12">
+          <li class="catalog-card" data-price="10" data-minutes="10" data-service="service-12">
             <div class="catalog-card-body">
               <div class="catalog-card-cover is-empty" aria-hidden="true">
-                <img class="catalog-card-placeholder" src="./assets/card-cover-placeholder.svg" alt="">
+                <img class="catalog-card-placeholder" src="./assets/service-placeholder-star.svg" alt="">
               </div>
               <div class="catalog-card-copy">
-                <h2 class="catalog-card-title" id="service-12" title="Удаление волос воском">Удаление волос воском</h2>
-                <p class="catalog-card-duration">10 мин</p>
+                <h3 class="catalog-card-title" id="service-12" title="Удаление волос воском">Удаление волос воском</h3>
+                <p class="catalog-card-duration">10 минут</p>
               </div>
             </div>
             <div class="catalog-card-footer">
@@ -280,7 +241,20 @@
             </div>
           </li>
         </ul>
-      </div>
+      </section>
+
+      <section class="container portal-section" id="map" aria-labelledby="contacts-title">
+        <h2 class="section-title" id="contacts-title">Контакты</h2>
+        <div class="card contact-card">
+          <div class="contact-map">
+            <iframe title="Яндекс Карты: Минск, проспект Победителей, 57" src="https://yandex.ru/map-widget/v1/?ll=27.528620%2C53.920428&amp;z=16&amp;pt=27.528620%2C53.920428%2Cpm2rdm&amp;lang=ru_RU&amp;theme=dark" width="366" height="213" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="contact-copy">
+            <a class="contact-address" href="https://yandex.by/maps/157/minsk/house/Zk4YcwVoT0cHQFtpfXVzcXhhbA%3D%3D/" target="_blank" rel="noopener noreferrer" aria-label="Минск, проспект Победителей, 57 — открыть в Яндекс Картах">пр-т Победителей, 57</a>
+            <a class="contact-phone" href="tel:+375295599170">+375 (29) 559 91 70</a>
+          </div>
+        </div>
+      </section>
     </main>
 
     <main class="booking-page" id="booking" aria-labelledby="booking-title" tabindex="-1" hidden>
@@ -309,10 +283,6 @@
       </footer>
     </main>
 
-    <main class="empty-page" id="empty-page" aria-label="Карта" hidden>
-      <div class="container"><p>Страница пуста</p></div>
-    </main>
-
     <nav class="bottom-navigation" aria-label="Главная навигация">
       <div class="navigation-container" id="selection-container" hidden>
         <section class="selection-tag" aria-label="Выбранные услуги">
@@ -325,12 +295,12 @@
       </div>
       <div class="navigation-container">
         <div class="navigation-group">
-          <a class="tab active" href="#home" data-page="home" aria-label="Главная" aria-current="page"><img src="./assets/nav-home-selected-v2.svg" alt=""></a>
-          <a class="tab" href="#catalog" data-page="catalog" aria-label="Услуги"><img src="./assets/imgTag2.svg" alt=""></a>
-          <a class="tab" href="#map" data-page="map" aria-label="Карта"><img src="./assets/imgMap2.svg" alt=""></a>
+          <a class="tab active" href="#home" data-page="home" aria-label="Главная" aria-current="location"><img src="./assets/portal-nav-profile-selected.svg" alt=""></a>
+          <a class="tab" href="#catalog" data-page="catalog" aria-label="Услуги"><img src="./assets/portal-nav-services.svg" alt=""></a>
+          <a class="tab" href="#map" data-page="map" aria-label="Контакты"><img src="./assets/portal-nav-contacts.svg" alt=""></a>
         </div>
         <div class="navigation-group booking-group">
-          <a class="tab" href="#booking" data-page="booking" aria-label="Запись"><img src="./assets/imgCalendarDay1.svg" alt=""></a>
+          <a class="tab" href="#booking" data-page="booking" aria-label="Запись"><img src="./assets/portal-nav-calendar.svg" alt=""></a>
         </div>
       </div>
     </nav>

@@ -2,120 +2,96 @@ import { formatSelectionSummary } from './selection-summary.js?v=selection-tag-1
 import { createBookingCalendar } from './booking-calendar.js?v=booking-limits-1';
 
 const homePage = document.querySelector('#home');
-const emptyPage = document.querySelector('#empty-page');
 const selectionContainer = document.querySelector('#selection-container');
 const selectionPrice = document.querySelector('#selection-price');
 const selectionDescription = document.querySelector('#selection-description');
 const pageLinks = [...document.querySelectorAll('[data-page]')];
-const servicePages = [...document.querySelectorAll('[data-service-page]')].map(element => ({
-  element,
-  page: element.dataset.servicePage,
-  filters: [...element.querySelectorAll('[data-filter]')],
-  items: [...element.querySelectorAll('[data-categories]')],
-  results: element.querySelector('[role="tabpanel"]'),
-}));
-const pageNames = { home: 'Главная', catalog: 'Услуги', map: 'Карта', booking: 'Запись' };
-const pageIcons = {
-  home: { normal: './assets/nav-home.svg', selected: './assets/nav-home-selected-v2.svg' },
-  catalog: { normal: './assets/imgTag2.svg', selected: './assets/nav-catalog-selected-v2.svg' },
-  map: { normal: './assets/imgMap2.svg', selected: './assets/nav-map-selected-v2.svg' },
-  booking: { normal: './assets/imgCalendarDay1.svg', selected: './assets/nav-booking-selected-v2.svg' },
-};
-let activePage;
-let activeFilter;
+const anchors = ['home', 'catalog', 'map'];
+const sections = anchors.map(id => document.getElementById(id));
+const anchorIcons = { home: 'profile', catalog: 'services', map: 'contacts' };
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let bookingActive = false;
 let homeScroll = 0;
 let bookingReturnHash = '#home';
 const bookingPage = document.querySelector('#booking');
 const bottomNavigation = document.querySelector('.bottom-navigation');
 const bookingCalendar = createBookingCalendar(bookingPage, {
-  onBack: () => { location.hash = bookingReturnHash; },
+  onBack: () => navigate(bookingReturnHash),
 });
 
-function renderPage() {
-  const [hash, category] = location.hash.slice(1).split('/');
-  const nextPage = Object.hasOwn(pageNames, hash) ? hash : 'home';
-  const servicePage = servicePages.find(view => view.page === nextPage);
-  const nextFilter = servicePage?.filters.some(button => button.dataset.filter === category) ? category : 'all';
-  if (nextPage === activePage && (!servicePage || nextFilter === activeFilter)) return;
-  if (activePage === 'home' && nextPage !== 'home') homeScroll = window.scrollY;
-  if (nextPage === 'booking' && activePage && activePage !== 'booking') {
-    bookingReturnHash = activePage === 'catalog' && activeFilter !== 'all' ? `#catalog/${activeFilter}` : `#${activePage}`;
-  }
-
-  homePage.hidden = nextPage !== 'home';
-  for (const view of servicePages) view.element.hidden = view.page !== nextPage;
-  emptyPage.hidden = nextPage !== 'map';
-  bookingPage.hidden = nextPage !== 'booking';
-  bottomNavigation.hidden = nextPage === 'booking';
-  document.documentElement.classList.toggle('booking-mode', nextPage === 'booking');
-  emptyPage.setAttribute('aria-label', pageNames[nextPage]);
-  if (servicePage) {
-    for (const row of servicePage.items) {
-      row.hidden = nextFilter !== 'all' && !row.dataset.categories.split(' ').includes(nextFilter);
-    }
-    for (const button of servicePage.filters) {
-      const selected = button.dataset.filter === nextFilter;
-      button.setAttribute('aria-selected', String(selected));
-      button.tabIndex = selected ? 0 : -1;
-    }
-    const selectedFilter = servicePage.filters.find(button => button.dataset.filter === nextFilter);
-    servicePage.results.setAttribute('aria-labelledby', selectedFilter.id);
-    activeFilter = nextFilter;
-    revealFilter(selectedFilter);
-  }
+function highlightAnchor(id) {
   for (const link of pageLinks) {
-    const selected = link.dataset.page === nextPage;
+    const selected = link.dataset.page === id;
+    if (link.classList.contains('active') === selected) continue;
     link.classList.toggle('active', selected);
-    if (selected) link.setAttribute('aria-current', 'page');
+    if (selected) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
-    link.querySelector('img').src = pageIcons[link.dataset.page][selected ? 'selected' : 'normal'];
-  }
-
-  document.title = nextPage === 'home' ? 'George Heaton — Портал' : `${pageNames[nextPage]} — George Heaton — Портал`;
-  activePage = nextPage;
-  window.scrollTo({ top: nextPage === 'home' ? homeScroll : 0, behavior: 'instant' });
-  if (nextPage === 'booking') bookingCalendar.open();
-}
-
-window.addEventListener('hashchange', renderPage);
-
-function revealFilter(button) {
-  const strip = button.parentElement;
-  const left = button.offsetLeft - 12;
-  const right = button.offsetLeft + button.offsetWidth + 12;
-  if (left < strip.scrollLeft) strip.scrollLeft = left;
-  else if (right > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = right - strip.clientWidth;
-}
-
-function selectFilter(button, page) {
-  const hash = button.dataset.filter === 'all' ? `#${page}` : `#${page}/${button.dataset.filter}`;
-  // Keep keyboard focus in the selector when returning to the page anchor.
-  if (location.hash !== hash) {
-    history.pushState(null, '', hash);
-    renderPage();
-  }
-  revealFilter(button);
-}
-
-for (const view of servicePages) {
-  for (const [index, button] of view.filters.entries()) {
-    button.addEventListener('click', () => selectFilter(button, view.page));
-    button.addEventListener('keydown', event => {
-      let target;
-      if (event.key === 'ArrowRight') target = view.filters[(index + 1) % view.filters.length];
-      if (event.key === 'ArrowLeft') target = view.filters[(index - 1 + view.filters.length) % view.filters.length];
-      if (event.key === 'Home') target = view.filters[0];
-      if (event.key === 'End') target = view.filters.at(-1);
-      if (!target) return;
-      event.preventDefault();
-      target.focus({ preventScroll: true });
-      selectFilter(target, view.page);
-    });
+    if (anchorIcons[link.dataset.page]) {
+      link.querySelector('img').src = `./assets/portal-nav-${anchorIcons[link.dataset.page]}${selected ? '-selected' : ''}.svg`;
+    }
   }
 }
 
-for (const button of document.querySelectorAll('[data-action="catalog"]')) {
-  button.addEventListener('click', () => { location.hash = 'catalog'; });
+function updateScrollNavigation() {
+  if (bookingActive) return;
+  const atBottom = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const current = atBottom ? 'map' : sections.filter(section => section.getBoundingClientRect().top <= 96).at(-1)?.id || 'home';
+  highlightAnchor(current);
+}
+
+// Old public catalog/category and map links remain valid anchors in the new page.
+function routeAnchor(hash) {
+  const id = hash.replace(/^#/, '').split('/')[0];
+  if (id === 'services') return 'catalog';
+  if (id === 'contacts') return 'map';
+  return anchors.includes(id) ? id : 'home';
+}
+
+function renderRoute({ smooth = false, previousHash = '#home' } = {}) {
+  const nextBooking = location.hash === '#booking';
+  const wasBooking = bookingActive;
+  if (nextBooking && !wasBooking) {
+    homeScroll = scrollY;
+    bookingReturnHash = previousHash || '#home';
+  }
+  bookingActive = nextBooking;
+  homePage.hidden = nextBooking;
+  bookingPage.hidden = !nextBooking;
+  bottomNavigation.hidden = nextBooking;
+  document.documentElement.classList.toggle('booking-mode', nextBooking);
+  document.title = nextBooking ? 'Запись — George Heaton — Портал' : 'George Heaton — Портал';
+  if (nextBooking) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!wasBooking) bookingCalendar.open();
+    return;
+  }
+  const restore = wasBooking && location.hash === bookingReturnHash;
+  const id = routeAnchor(location.hash);
+  const top = restore ? homeScroll : id === 'home' ? 0 : Math.max(0, document.getElementById(id).getBoundingClientRect().top + scrollY - 20);
+  window.scrollTo({ top, behavior: smooth && !reducedMotion.matches && !restore ? 'smooth' : 'instant' });
+  updateScrollNavigation();
+}
+
+function navigate(hash) {
+  const previousHash = location.hash;
+  if (previousHash !== hash) history.pushState(null, '', hash);
+  renderRoute({ smooth: true, previousHash });
+}
+
+history.scrollRestoration = 'manual';
+window.addEventListener('hashchange', event => renderRoute({ previousHash: new URL(event.oldURL).hash }));
+let scrollFrame;
+window.addEventListener('scroll', () => {
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => { scrollFrame = undefined; updateScrollNavigation(); });
+}, { passive: true });
+window.addEventListener('resize', updateScrollNavigation);
+for (const link of document.querySelectorAll('a[href^="#"]')) {
+  link.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate(link.getAttribute('href'));
+  });
 }
 
 document.querySelector('#catalog').addEventListener('click', event => {
@@ -141,10 +117,11 @@ function updateSelectionSummary() {
   document.documentElement.classList.toggle('has-selection', summary.count > 0);
   selectionPrice.textContent = summary.price;
   selectionDescription.textContent = summary.description;
+  updateScrollNavigation();
 }
 
 document.querySelector('#selection-continue').addEventListener('click', () => {
-  location.hash = 'booking';
+  navigate('#booking');
 });
 
 const galleryStrip = document.querySelector('.gallery');
@@ -180,8 +157,8 @@ window.addEventListener('pointercancel', finishGalleryDrag);
 galleryStrip.addEventListener('lostpointercapture', finishGalleryDrag);
 
 document.querySelector('[data-action="booking"]').addEventListener('click', () => {
-  location.hash = 'booking';
+  navigate('#booking');
 });
 
 updateSelectionSummary();
-renderPage();
+renderRoute();
