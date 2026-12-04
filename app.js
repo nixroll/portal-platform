@@ -1,5 +1,5 @@
 import { formatSelectionSummary } from './selection-summary.js?v=selection-tag-1';
-import { createBookingCalendar } from './booking-calendar.js?v=booking-focus-1';
+import { createBookingCalendar } from './booking-calendar.js?v=booking-limits-1';
 
 const homePage = document.querySelector('#home');
 const emptyPage = document.querySelector('#empty-page');

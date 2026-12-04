@@ -109,20 +109,24 @@ h1{font-size:24px;font-weight:700;line-height:32px}
 @media(hover:hover){.selection-continue:hover{background:#0d58ff}}
 
 /* Calendar: the shared portal remains intact while booking is a focused screen. */
-html.booking-mode{background:#000;scroll-padding-bottom:108px;--selection-space:0px}
-.booking-page{min-height:100dvh;max-width:var(--container);margin:0 auto;padding:88px 20px calc(108px + env(safe-area-inset-bottom,0px));font-family:InterServices,Inter,sans-serif;background:#000;color:#fff}
+html.booking-mode{background:#000;height:100%;overflow:hidden;--selection-space:0px}
+html.booking-mode body{height:100%;overflow:hidden}
+.booking-page{position:fixed;inset:0;width:100%;height:100dvh;max-width:var(--container);margin:0 auto;overflow:hidden;font-family:InterServices,Inter,sans-serif;background:#000;color:#fff}
+.booking-content{position:absolute;inset:calc(88px + env(safe-area-inset-top,0px)) 0 calc(88px + env(safe-area-inset-bottom,0px));padding:0 20px 20px;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;scroll-padding-block:12px;-webkit-overflow-scrolling:touch}
+.booking-content::-webkit-scrollbar{display:none}
 .booking-page:focus{outline:none}
 .booking-page :is(button,a,select,[tabindex]):focus{outline:none}
 .booking-page.booking-keyboard :is(button,a,[tabindex]):focus{outline:2px solid #fff;outline-offset:4px}
 .booking-surface{position:relative;isolation:isolate;background:linear-gradient(180deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,0) 49.6608138%,rgba(255,255,255,.05) 100%),rgba(255,255,255,.06)}
 .booking-surface::before{content:'';position:absolute;inset:0;padding:1px;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.01) 69.7115362%,rgba(255,255,255,.05) 100%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.booking-header,.booking-footer{position:fixed;left:0;right:0;display:flex;justify-content:center;z-index:11;pointer-events:none;font-family:InterServices,Inter,sans-serif}
+.booking-header,.booking-footer{position:absolute;left:0;right:0;display:flex;justify-content:center;z-index:11;pointer-events:none;font-family:InterServices,Inter,sans-serif}
 .booking-header{top:0;background:#000}
-.booking-header-inner{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;max-width:var(--container);height:88px;padding:20px;pointer-events:auto}
+.booking-header-inner{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;max-width:var(--container);height:calc(88px + env(safe-area-inset-top,0px));padding:calc(20px + env(safe-area-inset-top,0px)) 20px 20px;pointer-events:auto}
 .booking-header h1{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:17px;font-weight:600;line-height:22px;letter-spacing:-.43px;text-align:center}
 .booking-back{display:flex;align-items:center;justify-content:center;flex:none;width:48px;height:48px;border-radius:999px}
 .booking-week-nav{display:flex;flex:none;width:92px;height:48px;border-radius:999px}
 .booking-week-nav button{display:flex;align-items:center;justify-content:center;width:46px;height:48px;border-radius:999px}
+.booking-week-nav button:disabled{opacity:.3;cursor:default}
 .booking-week-nav button:first-child img{transform:translateX(.62085px)}
 .booking-week-nav button:last-child img{transform:translateX(-.62085px)}
 .booking-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
