@@ -12,8 +12,8 @@
     <link rel="preload" href="./assets/fonts/Inter-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="./assets/fonts/Inter-Bold.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="./assets/fonts/Inter-v3.19.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./styles.css?v=booking-calendar-1">
-    <script type="module" src="./app.js?v=booking-calendar-1"></script>
+    <link rel="stylesheet" href="./styles.css?v=booking-month-native-1">
+    <script type="module" src="./app.js?v=booking-month-native-1"></script>
   </head>
   <body>
     <main class="portal" id="home">
@@ -296,12 +296,14 @@
       </header>
       <div class="booking-content">
         <div class="booking-days" id="booking-days" role="group" aria-label="Даты записи"></div>
-        <section class="booking-month-panel" id="booking-month-panel" aria-label="Календарь месяца" hidden></section>
         <div class="booking-times" id="booking-times" role="group" aria-label="Время начала записи"></div>
       </div>
       <footer class="booking-footer">
         <div class="booking-footer-inner">
-          <button class="booking-month booking-surface" id="booking-month" type="button" aria-controls="booking-month-panel" aria-expanded="false">Декабрь</button>
+          <label class="booking-month booking-surface">
+            <span id="booking-month-label" aria-hidden="true">Декабрь</span>
+            <select class="booking-month-select" id="booking-month" aria-label="Выбрать месяц"></select>
+          </label>
           <button class="booking-continue" id="booking-continue" type="button" disabled>Продолжить</button>
         </div>
       </footer>
