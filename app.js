@@ -1,5 +1,10 @@
+import { formatSelectionSummary } from './selection-summary.js?v=selection-tag-1';
+
 const homePage = document.querySelector('#home');
 const emptyPage = document.querySelector('#empty-page');
+const selectionContainer = document.querySelector('#selection-container');
+const selectionPrice = document.querySelector('#selection-price');
+const selectionDescription = document.querySelector('#selection-description');
 const pageLinks = [...document.querySelectorAll('[data-page]')];
 const servicePages = [...document.querySelectorAll('[data-service-page]')].map(element => ({
   element,
@@ -109,6 +114,23 @@ document.querySelector('#catalog').addEventListener('click', event => {
   button.textContent = action;
   button.setAttribute('aria-label', `${action}: ${card.querySelector('.catalog-card-title').textContent}`);
   card.classList.toggle('is-selected', selected);
+  updateSelectionSummary();
+});
+
+function updateSelectionSummary() {
+  const services = [...document.querySelectorAll('.catalog-card.is-selected')].map(card => ({
+    price: Number(card.dataset.price),
+    minutes: Number(card.dataset.minutes),
+  }));
+  const summary = formatSelectionSummary(services);
+  selectionContainer.hidden = summary.count === 0;
+  document.documentElement.classList.toggle('has-selection', summary.count > 0);
+  selectionPrice.textContent = summary.price;
+  selectionDescription.textContent = summary.description;
+}
+
+document.querySelector('#selection-continue').addEventListener('click', () => {
+  location.hash = 'booking';
 });
 
 const galleryStrip = document.querySelector('.gallery');
@@ -147,4 +169,5 @@ document.querySelector('[data-action="booking"]').addEventListener('click', () =
   location.hash = 'booking';
 });
 
+updateSelectionSummary();
 renderPage();

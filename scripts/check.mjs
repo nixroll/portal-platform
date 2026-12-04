@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const root = resolve(import.meta.dirname, '..');
-for (const file of ['app.js', 'scripts/serve.mjs', 'scripts/check.mjs']) {
+for (const file of ['app.js', 'selection-summary.js', 'scripts/serve.mjs', 'scripts/check.mjs']) {
   const result = spawnSync(process.execPath, ['--check', resolve(root, file)], { encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
 }
