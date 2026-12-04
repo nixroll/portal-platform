@@ -19,6 +19,17 @@ export function createBookingCalendar(root, { onBack }) {
   let selectedDate;
   let selectedTime;
 
+  // Safari can treat programmatically restored focus after a tap as keyboard
+  // focus. Track the actual input method before rebuilding selected buttons.
+  const usePointer = () => root.classList.remove('booking-keyboard');
+  root.addEventListener('pointerdown', usePointer, { passive: true });
+  root.addEventListener('touchstart', usePointer, { passive: true });
+  root.addEventListener('keydown', event => {
+    if (!event.metaKey && !event.ctrlKey && !event.altKey && ['Tab', 'Enter', ' ', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) {
+      root.classList.add('booking-keyboard');
+    }
+  });
+
   function dateButton(id, label) {
     const selected = id === selectedDate;
     return `<button type="button" class="booking-day booking-surface" data-date="${id}" aria-label="${dateFormat.format(dateFromId(id))}" aria-pressed="${selected}" ${isAvailable(id) ? '' : 'disabled'}>${label}</button>`;
@@ -49,7 +60,7 @@ export function createBookingCalendar(root, { onBack }) {
     if (selectedDate && selectedTime) {
       continueButton.setAttribute('aria-label', `Продолжить: ${dateFormat.format(dateFromId(selectedDate))}, ${selectedTime}`);
     } else continueButton.removeAttribute('aria-label');
-    if (focusSelector) root.querySelector(focusSelector)?.focus({ preventScroll: true });
+    if (focusSelector && root.classList.contains('booking-keyboard')) root.querySelector(focusSelector)?.focus({ preventScroll: true });
   }
 
   root.addEventListener('click', event => {
