@@ -1,13 +1,6 @@
 const homePage = document.querySelector('#home');
 const emptyPage = document.querySelector('#empty-page');
 const pageLinks = [...document.querySelectorAll('[data-page]')];
-// Reuse the catalog rows so both comparison views share the same service content.
-const previewList = document.querySelector('#service-cards-preview .catalog-list');
-for (const row of document.querySelectorAll('#catalog .product-row')) {
-  const copy = row.cloneNode(true);
-  for (const element of copy.querySelectorAll('[id]')) element.id = `preview-${element.id}`;
-  previewList.append(copy);
-}
 const servicePages = [...document.querySelectorAll('[data-service-page]')].map(element => ({
   element,
   page: element.dataset.servicePage,
@@ -15,7 +8,7 @@ const servicePages = [...document.querySelectorAll('[data-service-page]')].map(e
   items: [...element.querySelectorAll('[data-categories]')],
   results: element.querySelector('[role="tabpanel"]'),
 }));
-const pageNames = { home: 'Главная', catalog: 'Услуги', map: 'Карточки услуг', booking: 'Запись' };
+const pageNames = { home: 'Главная', catalog: 'Услуги', map: 'Карта', booking: 'Запись' };
 const pageIcons = {
   home: { normal: './assets/nav-home.svg', selected: './assets/nav-home-selected-v2.svg' },
   catalog: { normal: './assets/imgTag2.svg', selected: './assets/nav-catalog-selected-v2.svg' },
@@ -36,7 +29,7 @@ function renderPage() {
 
   homePage.hidden = nextPage !== 'home';
   for (const view of servicePages) view.element.hidden = view.page !== nextPage;
-  emptyPage.hidden = nextPage !== 'booking';
+  emptyPage.hidden = nextPage !== 'map' && nextPage !== 'booking';
   emptyPage.setAttribute('aria-label', pageNames[nextPage]);
   if (servicePage) {
     for (const row of servicePage.items) {
@@ -105,6 +98,18 @@ for (const view of servicePages) {
 for (const button of document.querySelectorAll('[data-action="catalog"]')) {
   button.addEventListener('click', () => { location.hash = 'catalog'; });
 }
+
+document.querySelector('#catalog').addEventListener('click', event => {
+  const button = event.target.closest('.catalog-card-select');
+  if (!button) return;
+  const selected = button.getAttribute('aria-pressed') !== 'true';
+  const card = button.closest('.catalog-card');
+  const action = selected ? 'Удалить' : 'Выбрать';
+  button.setAttribute('aria-pressed', String(selected));
+  button.textContent = action;
+  button.setAttribute('aria-label', `${action}: ${card.querySelector('.catalog-card-title').textContent}`);
+  card.classList.toggle('is-selected', selected);
+});
 
 const galleryStrip = document.querySelector('.gallery');
 let galleryDrag;
